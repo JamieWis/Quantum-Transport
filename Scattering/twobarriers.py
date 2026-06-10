@@ -6,7 +6,7 @@ An example of a simplest two-barrier scatterer.
 @author: Yuli
 """
 import numpy as np
-from scatsetup import ScatteringSetup, one_channel_scatterer
+from Scattering.scatsetup import ScatteringSetup, one_channel_scatterer
 import matplotlib.pyplot as plt
 def checking_conductance(T1,T2,phase):
     rLrR=(1-T1)*(1-T2)
