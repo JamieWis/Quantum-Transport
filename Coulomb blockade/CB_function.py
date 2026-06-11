@@ -25,6 +25,51 @@ def create_single_SET():
     Setup.finish()
     return Setup
 
+
+def create_chain_SET():
+    Setup = CBSetup()
+    Setup.temperature = 0.01
+
+    #above island
+    Setup.add_island("SET island above")
+
+    Setup.add_lead("plus v/2 side lead")
+    Setup.add_lead("minus v/2 side lead")
+
+    Setup.add_gate("gate lead of SET", "SET island above", 0.0001)
+
+    #chain islands
+    Setup.add_island("SET island 0")
+    Setup.add_island("SET island 1")
+    Setup.add_island("SET island 2")
+    Setup.add_island("SET island 3")
+
+    Setup.add_lead("left chain lead")
+    Setup.add_lead("right chain lead")
+
+    Setup.add_gate("gate SET 0", "SET island 0", 0.25)
+    Setup.add_gate("gate SET 1", "SET island 1", 0.25)
+    Setup.add_gate("gate SET 2", "SET island 2", 0.25)
+    Setup.add_gate("gate SET 3", "SET island 3", 0.25)
+
+    ########### Connect
+    #above island
+    Setup.add_junctionBIL("left of SET", "SET island above", "plus v/2 side lead", 1.0, 0.9)
+    Setup.add_junctionBIL("right of SET", "SET island above", "minus v/2 side lead", 1.0, 0.9)
+
+    #chain islands
+    Setup.add_junctionBIL("chain junction 0", "SET island 0", "left chain lead", 0.01, 0.9)
+    Setup.add_junctionBTI("chain junction 1", "SET island 0", "SET island 1", 0.01, 2.7)
+    Setup.add_junctionBTI("chain junction 2", "SET island 1", "SET island 2", 0.01, 0.9)
+    Setup.add_junctionBTI("chain junction 3", "SET island 2", "SET island 3", 0.01, 0.9)
+    Setup.add_junctionBIL("chain junction 4", "SET island 3", "right chain lead", 0.01, 0.9)
+
+    #### Connect island to chain
+    Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 0", 0.1)
+
+    Setup.finish()
+    return Setup
+
 ##### question a
 # Setup = create_single_SET()
 
