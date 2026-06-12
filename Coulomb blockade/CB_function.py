@@ -26,7 +26,7 @@ def create_single_SET():
     return Setup
 
 
-def create_chain_SET():
+def create_chain_SET(connection):
     Setup = CBSetup()
     Setup.temperature = 0.01
 
@@ -65,7 +65,14 @@ def create_chain_SET():
     Setup.add_junctionBIL("chain junction 4", "SET island 3", "right chain lead", 0.01, 0.9)
 
     #### Connect island to chain
-    Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 0", 0.1)
+    if connection == 0:
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 0", 0.1)
+    elif connection == 1:
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 1", 0.1)
+    elif connection == 2:
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 2", 0.1)
+    elif connection == 3:
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 3", 0.1)
 
     Setup.finish()
     return Setup
