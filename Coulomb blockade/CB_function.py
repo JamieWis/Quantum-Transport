@@ -26,11 +26,11 @@ def create_single_SET():
     return Setup
 
 
-def create_chain_SET(connection):
+def create_chain_SET(connection: int):
     Setup = CBSetup()
     Setup.temperature = 0.01
 
-    #above island
+    #above island SET
     Setup.add_island("SET island above")
 
     Setup.add_lead("plus v/2 side lead")
@@ -39,41 +39,50 @@ def create_chain_SET(connection):
     Setup.add_gate("gate lead of SET", "SET island above", 0.0001)
 
     #chain islands
-    Setup.add_island("SET island 0")
-    Setup.add_island("SET island 1")
-    Setup.add_island("SET island 2")
-    Setup.add_island("SET island 3")
+    Setup.add_island("chain island 0")
+    Setup.add_island("chain island 1")
+    Setup.add_island("chain island 2")
+    Setup.add_island("chain island 3")
 
+    # add leads carrying charge U
     Setup.add_lead("left chain lead")
     Setup.add_lead("right chain lead")
 
-    Setup.add_gate("gate SET 0", "SET island 0", 0.25)
-    Setup.add_gate("gate SET 1", "SET island 1", 0.25)
-    Setup.add_gate("gate SET 2", "SET island 2", 0.25)
-    Setup.add_gate("gate SET 3", "SET island 3", 0.25)
+    # add the capacitor to ground
+    Cg = 0.25
+    Setup.add_gate("gate SET 0", "chain island 0", Cg)
+    Setup.add_gate("gate SET 1", "chain island 1", Cg)
+    Setup.add_gate("gate SET 2", "chain island 2", Cg)
+    Setup.add_gate("gate SET 3", "chain island 3", Cg)
 
     ########### Connect
-    #above island
+    #above island SET
     Setup.add_junctionBIL("left of SET", "SET island above", "plus v/2 side lead", 1.0, 0.9)
     Setup.add_junctionBIL("right of SET", "SET island above", "minus v/2 side lead", 1.0, 0.9)
 
     #chain islands
-    Setup.add_junctionBIL("chain junction 0", "SET island 0", "left chain lead", 0.01, 0.9)
-    Setup.add_junctionBTI("chain junction 1", "SET island 0", "SET island 1", 0.01, 2.7)
-    Setup.add_junctionBTI("chain junction 2", "SET island 1", "SET island 2", 0.01, 0.9)
-    Setup.add_junctionBTI("chain junction 3", "SET island 2", "SET island 3", 0.01, 0.9)
-    Setup.add_junctionBIL("chain junction 4", "SET island 3", "right chain lead", 0.01, 0.9)
+    C=0.9
+    Gc=0.01
+    Setup.add_junctionBIL("chain junction 0", "chain island 0", "left chain lead", Gc, C)
+    Setup.add_junctionBTI("chain junction 1", "chain island 0", "chain island 1", Gc, 3*C)
+    Setup.add_junctionBTI("chain junction 2", "chain island 1", "chain island 2", Gc, C)
+    Setup.add_junctionBTI("chain junction 3", "chain island 2", "chain island 3", Gc, C)
+    Setup.add_junctionBIL("chain junction 4", "chain island 3", "right chain lead", Gc, C)
 
     #### Connect island to chain
+    # bro hit the elif chain
     if connection == 0:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 0", 0.1)
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 0", 0.1)
     elif connection == 1:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 1", 0.1)
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 1", 0.1)
     elif connection == 2:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 2", 0.1)
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 2", 0.1)
     elif connection == 3:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "SET island 3", 0.1)
+        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 3", 0.1)
+    else: 
+        raise ValueError("Connection must be an integer between 0 and 3 inclusive.")
 
+    Setup.sorted_cache()
     Setup.finish()
     return Setup
 
