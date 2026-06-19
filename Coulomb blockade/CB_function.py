@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 
 #### Make SET
 
+
 def create_single_SET():
     Setup = CBSetup()
     Setup.temperature = 0.01
@@ -19,8 +20,12 @@ def create_single_SET():
 
     ########### Connect
 
-    Setup.add_junctionBIL("left of SET", "SET island above", "plus v/2 side lead", 1.0, 0.9)
-    Setup.add_junctionBIL("right of SET", "SET island above", "minus v/2 side lead", 1.0, 0.9)
+    Setup.add_junctionBIL(
+        "left of SET", "SET island above", "plus v/2 side lead", 1.0, 0.9
+    )
+    Setup.add_junctionBIL(
+        "right of SET", "SET island above", "minus v/2 side lead", 1.0, 0.9
+    )
 
     Setup.finish()
     return Setup
@@ -30,7 +35,7 @@ def create_chain_SET(connection: int):
     Setup = CBSetup()
     Setup.temperature = 0.01
 
-    #above island SET
+    # above island SET
     Setup.add_island("SET island above")
 
     Setup.add_lead("plus v/2 side lead")
@@ -38,7 +43,7 @@ def create_chain_SET(connection: int):
 
     Setup.add_gate("gate lead of SET", "SET island above", 0.0001)
 
-    #chain islands
+    # chain islands
     Setup.add_island("chain island 0")
     Setup.add_island("chain island 1")
     Setup.add_island("chain island 2")
@@ -56,35 +61,65 @@ def create_chain_SET(connection: int):
     Setup.add_gate("gate SET 3", "chain island 3", Cg)
 
     ########### Connect
-    #above island SET
-    Setup.add_junctionBIL("left of SET", "SET island above", "plus v/2 side lead", 1.0, 0.9)
-    Setup.add_junctionBIL("right of SET", "SET island above", "minus v/2 side lead", 1.0, 0.9)
+    # above island SET
+    Setup.add_junctionBIL(
+        "left of SET", "SET island above", "plus v/2 side lead", 1.0, 0.9
+    )
+    Setup.add_junctionBIL(
+        "right of SET", "SET island above", "minus v/2 side lead", 1.0, 0.9
+    )
 
-    #chain islands
-    C=0.9
-    Gc=0.01
-    Setup.add_junctionBIL("chain junction 0", "chain island 0", "left chain lead", Gc, C)
-    Setup.add_junctionBTI("chain junction 1", "chain island 0", "chain island 1", Gc, 3*C)
+    # chain islands
+    C = 0.9
+    Gc = 0.01
+    Setup.add_junctionBIL(
+        "chain junction 0", "chain island 0", "left chain lead", Gc, C
+    )
+    Setup.add_junctionBTI(
+        "chain junction 1", "chain island 0", "chain island 1", Gc, 3 * C
+    )
     Setup.add_junctionBTI("chain junction 2", "chain island 1", "chain island 2", Gc, C)
     Setup.add_junctionBTI("chain junction 3", "chain island 2", "chain island 3", Gc, C)
-    Setup.add_junctionBIL("chain junction 4", "chain island 3", "right chain lead", Gc, C)
+    Setup.add_junctionBIL(
+        "chain junction 4", "chain island 3", "right chain lead", Gc, C
+    )
 
     #### Connect island to chain
     # bro hit the elif chain
     if connection == 0:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 0", 0.1)
+        Setup.add_capacitanceBTI(
+            "capaticance between chain and above island",
+            "SET island above",
+            "chain island 0",
+            0.1,
+        )
     elif connection == 1:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 1", 0.1)
+        Setup.add_capacitanceBTI(
+            "capaticance between chain and above island",
+            "SET island above",
+            "chain island 1",
+            0.1,
+        )
     elif connection == 2:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 2", 0.1)
+        Setup.add_capacitanceBTI(
+            "capaticance between chain and above island",
+            "SET island above",
+            "chain island 2",
+            0.1,
+        )
     elif connection == 3:
-        Setup.add_capacitanceBTI("capaticance between chain and above island", "SET island above", "chain island 3", 0.1)
-    else: 
+        Setup.add_capacitanceBTI(
+            "capaticance between chain and above island",
+            "SET island above",
+            "chain island 3",
+            0.1,
+        )
+    else:
         raise ValueError("Connection must be an integer between 0 and 3 inclusive.")
 
-    Setup.sorted_cache()
     Setup.finish()
     return Setup
+
 
 ##### question a
 # Setup = create_single_SET()
